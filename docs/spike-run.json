@@ -1,0 +1,735 @@
+{
+  "at": "2026-12-01T23:18:17.662Z",
+  "network": "testnet",
+  "genesis": "4221332d34e1694168c2a0c0b3fd0f273809612cb13d000d5c2e00e85f50f796",
+  "caip2": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+  "mcpTools": [
+    "agent_by_external_reference",
+    "agent_by_token_address",
+    "agent_history",
+    "agent_of",
+    "agent_registry_capabilities",
+    "agents_by_owner",
+    "build_agent_badge",
+    "build_agent_card",
+    "build_cis8_canonical_bytes",
+    "build_cis8_register",
+    "build_cis8_revoke",
+    "build_cis8_update_metadata",
+    "build_register",
+    "build_revoke",
+    "build_set_agent_uri",
+    "build_set_agent_wallet",
+    "build_set_external_reference",
+    "build_set_external_registries",
+    "build_set_metadata",
+    "build_transfer",
+    "build_transfer_admin",
+    "build_update_operator",
+    "build_upgrade",
+    "check_account_badges",
+    "check_badge",
+    "contract_info",
+    "get_agent_wallet",
+    "get_agent_wallet_nonce",
+    "get_badge_json",
+    "get_metadata",
+    "is_active",
+    "list_agents",
+    "network_status",
+    "owner_of_key",
+    "parse_token_address",
+    "recent_registrations",
+    "recent_transfers",
+    "search_agents",
+    "set_agent_wallet_canonical_bytes",
+    "token_address",
+    "verify_agent_card"
+  ],
+  "contractInfo": {
+    "network": "testnet",
+    "network_name": "Concordium TestNet",
+    "cis8004_contract": {
+      "index": 12802,
+      "subindex": 0
+    },
+    "cis8004_module_ref": "0e57473715d1c2a364fa626b8783688db32b7fac9d0e2fc97043da91e1a7d3eb",
+    "cis8004_admin": "3whdieGHx43KKRwQYbC5pAUdmWZ61B7yreNRU9i36MtdCvajR8",
+    "cis8_contract": {
+      "index": 12801,
+      "subindex": 0
+    },
+    "cis8_module_ref": "3236c12fade1b559935906df2e0e43a372234eac5d40599d6e6cb12cdd6b9afd",
+    "supported_standards": [
+      "CIS-0",
+      "CIS-2",
+      "CIS-8004"
+    ],
+    "explorer_base": "https://testnet.ccdscan.io"
+  },
+  "capabilities": {
+    "network": "testnet",
+    "available_tools": [
+      "agent_by_external_reference",
+      "agent_by_token_address",
+      "agent_history",
+      "agent_of",
+      "agent_registry_capabilities",
+      "agents_by_owner",
+      "build_agent_badge",
+      "build_agent_card",
+      "build_cis8_canonical_bytes",
+      "build_cis8_register",
+      "build_cis8_revoke",
+      "build_cis8_update_metadata",
+      "build_register",
+      "build_revoke",
+      "build_set_agent_uri",
+      "build_set_agent_wallet",
+      "build_set_external_reference",
+      "build_set_external_registries",
+      "build_set_metadata",
+      "build_transfer",
+      "build_transfer_admin",
+      "build_update_operator",
+      "build_upgrade",
+      "check_account_badges",
+      "check_badge",
+      "contract_info",
+      "get_agent_wallet",
+      "get_agent_wallet_nonce",
+      "get_badge_json",
+      "get_metadata",
+      "is_active",
+      "list_agents",
+      "network_status",
+      "owner_of_key",
+      "parse_token_address",
+      "recent_registrations",
+      "recent_transfers",
+      "search_agents",
+      "set_agent_wallet_canonical_bytes",
+      "token_address",
+      "verify_agent_card"
+    ],
+    "unavailable_tools": [],
+    "backends": {
+      "chain": {
+        "grpc_endpoint": "https://grpc.testnet.concordium.com:20000",
+        "cis8004_contract": "12802,0",
+        "cis8_contract": "12801,0"
+      },
+      "indexer": {
+        "configured": true,
+        "url": "http://127.0.0.1:4400"
+      }
+    }
+  },
+  "networkStatus": {
+    "network": "testnet",
+    "node_url": "https://grpc.testnet.concordium.com:20000",
+    "latest_block_height": 51553991,
+    "latest_block_hash": "ebb9eedeb2c734157183160352add5c12f016dd95f48a5218fd57dbab6e8b251",
+    "indexer_url": "http://127.0.0.1:4400"
+  },
+  "cis8004": {
+    "contract": "CIS-8004",
+    "module": "0e57473715d1c2a364fa626b8783688db32b7fac9d0e2fc97043da91e1a7d3eb",
+    "entrypoints": {
+      "agentByExternalReference": {
+        "contract_address": {
+          "index": "<UInt64>",
+          "subindex": "<UInt64>"
+        },
+        "kind": {
+          "Enum": [
+            {
+              "Cis8": [
+                {
+                  "key_type": "<String>",
+                  "namespace": "<String>",
+                  "public_key": [
+                    "<UInt8>"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "agentOf": "<String with lowercase hex>",
+      "balanceOf": [
+        {
+          "address": {
+            "Enum": [
+              {
+                "Account": [
+                  "<AccountAddress>"
+                ]
+              },
+              {
+                "Contract": [
+                  {
+                    "index": "<UInt64>",
+                    "subindex": "<UInt64>"
+                  }
+                ]
+              }
+            ]
+          },
+          "token_id": "<String with lowercase hex>"
+        }
+      ],
+      "getAdmin": "(no parameter schema)",
+      "getAgentWallet": "<String with lowercase hex>",
+      "getAgentWalletNonce": "<String with lowercase hex>",
+      "getMetadata": {
+        "key": "<String>",
+        "token_id": "<String with lowercase hex>"
+      },
+      "migrate": "(no parameter schema)",
+      "operatorOf": [
+        {
+          "address": {
+            "Enum": [
+              {
+                "Account": [
+                  "<AccountAddress>"
+                ]
+              },
+              {
+                "Contract": [
+                  {
+                    "index": "<UInt64>",
+                    "subindex": "<UInt64>"
+                  }
+                ]
+              }
+            ]
+          },
+          "owner": {
+            "Enum": [
+              {
+                "Account": [
+                  "<AccountAddress>"
+                ]
+              },
+              {
+                "Contract": [
+                  {
+                    "index": "<UInt64>",
+                    "subindex": "<UInt64>"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "register": {
+        "agent_uri": {
+          "Enum": [
+            {
+              "None": []
+            },
+            {
+              "Some": [
+                "<String>"
+              ]
+            }
+          ]
+        },
+        "external_reference": {
+          "Enum": [
+            {
+              "None": []
+            },
+            {
+              "Some": [
+                {
+                  "contract_address": {
+                    "index": "<UInt64>",
+                    "subindex": "<UInt64>"
+                  },
+                  "kind": {
+                    "Enum": [
+                      {
+                        "Cis8": [
+                          {
+                            "key_type": "<String>",
+                            "namespace": "<String>",
+                            "public_key": [
+                              "<UInt8>"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "initial_metadata": [
+          {
+            "key": "<String>",
+            "value": [
+              "<UInt8>"
+            ]
+          }
+        ],
+        "metadata_hash": {
+          "Enum": [
+            {
+              "None": []
+            },
+            {
+              "Some": [
+                [
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "revoke": {
+        "reason": {
+          "Enum": [
+            {
+              "None": []
+            },
+            {
+              "Some": [
+                "<String>"
+              ]
+            }
+          ]
+        },
+        "token_id": "<String with lowercase hex>"
+      },
+      "setAgentURI": {
+        "agent_uri": {
+          "Enum": [
+            {
+              "None": []
+            },
+            {
+              "Some": [
+                "<String>"
+              ]
+            }
+          ]
+        },
+        "metadata_hash": {
+          "Enum": [
+            {
+              "None": []
+            },
+            {
+              "Some": [
+                [
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>",
+                  "<UInt8>"
+                ]
+              ]
+            }
+          ]
+        },
+        "token_id": "<String with lowercase hex>"
+      },
+      "setAgentWallet": {
+        "deadline": "<Timestamp (e.g. `2000-01-01T12:00:00Z`)>",
+        "new_wallet": "<AccountAddress>",
+        "signature": [
+          "<UInt8>"
+        ],
+        "token_id": "<String with lowercase hex>"
+      },
+      "setExternalReference": {
+        "external_reference": {
+          "Enum": [
+            {
+              "None": []
+            },
+            {
+              "Some": [
+                {
+                  "contract_address": {
+                    "index": "<UInt64>",
+                    "subindex": "<UInt64>"
+                  },
+                  "kind": {
+                    "Enum": [
+                      {
+                        "Cis8": [
+                          {
+                            "key_type": "<String>",
+                            "namespace": "<String>",
+                            "public_key": [
+                              "<UInt8>"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "token_id": "<String with lowercase hex>"
+      },
+      "setExternalRegistries": {
+        "cis8_contract": {
+          "index": "<UInt64>",
+          "subindex": "<UInt64>"
+        }
+      },
+      "setMetadata": {
+        "key": "<String>",
+        "token_id": "<String with lowercase hex>",
+        "value": [
+          "<UInt8>"
+        ]
+      },
+      "supports": [
+        "<String>"
+      ],
+      "tokenMetadata": [
+        "<String with lowercase hex>"
+      ],
+      "transfer": [
+        {
+          "amount": "<String of size at most 74 containing an unsigned integer.>",
+          "data": "<String with lowercase hex>",
+          "from": {
+            "Enum": [
+              {
+                "Account": [
+                  "<AccountAddress>"
+                ]
+              },
+              {
+                "Contract": [
+                  {
+                    "index": "<UInt64>",
+                    "subindex": "<UInt64>"
+                  }
+                ]
+              }
+            ]
+          },
+          "to": {
+            "Enum": [
+              {
+                "Account": [
+                  "<AccountAddress>"
+                ]
+              },
+              {
+                "Contract": [
+                  {
+                    "index": "<UInt64>",
+                    "subindex": "<UInt64>"
+                  },
+                  "<String>"
+                ]
+              }
+            ]
+          },
+          "token_id": "<String with lowercase hex>"
+        }
+      ],
+      "transferAdmin": {
+        "new_admin": {
+          "Enum": [
+            {
+              "None": []
+            },
+            {
+              "Some": [
+                "<AccountAddress>"
+              ]
+            }
+          ]
+        }
+      },
+      "updateOperator": [
+        {
+          "operator": {
+            "Enum": [
+              {
+                "Account": [
+                  "<AccountAddress>"
+                ]
+              },
+              {
+                "Contract": [
+                  {
+                    "index": "<UInt64>",
+                    "subindex": "<UInt64>"
+                  }
+                ]
+              }
+            ]
+          },
+          "update": {
+            "Enum": [
+              {
+                "Remove": []
+              },
+              {
+                "Add": []
+              }
+            ]
+          }
+        }
+      ],
+      "upgrade": {
+        "migrate": {
+          "Enum": [
+            {
+              "None": []
+            },
+            {
+              "Some": [
+                [
+                  "<String>",
+                  "<String with lowercase hex>"
+                ]
+              ]
+            }
+          ]
+        },
+        "new_module": "<String of size 64 containing lowercase hex characters.>"
+      }
+    }
+  },
+  "cis8": {
+    "contract": "CIS-8",
+    "module": "3236c12fade1b559935906df2e0e43a372234eac5d40599d6e6cb12cdd6b9afd",
+    "entrypoints": {
+      "getAdmin": "(no parameter schema)",
+      "migrate": "(no parameter schema)",
+      "ownerOfKey": {
+        "external_key": {
+          "key_type": "<String>",
+          "namespace": "<String>",
+          "public_key": [
+            "<UInt8>"
+          ]
+        }
+      },
+      "registerExternalKey": {
+        "external_key": {
+          "key_type": "<String>",
+          "namespace": "<String>",
+          "public_key": [
+            "<UInt8>"
+          ]
+        },
+        "metadata": [
+          {
+            "key": "<String>",
+            "value": "<String>"
+          }
+        ],
+        "proof": {
+          "scheme": "<String>",
+          "signature": [
+            "<UInt8>"
+          ]
+        }
+      },
+      "revoke": {
+        "identifier": {
+          "key_type": "<String>",
+          "namespace": "<String>",
+          "public_key": [
+            "<UInt8>"
+          ]
+        }
+      },
+      "supports": [
+        "<String>"
+      ],
+      "transferAdmin": {
+        "new_admin": {
+          "Enum": [
+            {
+              "None": []
+            },
+            {
+              "Some": [
+                "<AccountAddress>"
+              ]
+            }
+          ]
+        }
+      },
+      "updateMetadata": {
+        "identifier": {
+          "key_type": "<String>",
+          "namespace": "<String>",
+          "public_key": [
+            "<UInt8>"
+          ]
+        },
+        "metadata": [
+          {
+            "key": "<String>",
+            "value": "<String>"
+          }
+        ]
+      },
+      "upgrade": {
+        "migrate": {
+          "Enum": [
+            {
+              "None": []
+            },
+            {
+              "Some": [
+                [
+                  "<String>",
+                  "<String with lowercase hex>"
+                ]
+              ]
+            }
+          ]
+        },
+        "new_module": "<String of size 64 containing lowercase hex characters.>"
+      },
+      "view": "(no parameter schema)"
+    }
+  },
+  "sampleAgent": {
+    "network": "testnet",
+    "token_address": "JyP9TuVfyJhJganGq2W8d",
+    "token_id": "1",
+    "token_id_u64": 1,
+    "owner_account": "3dt3UMPzRASZndjmKpSWgCP2HhmoxZrgs8FDPtZjNHZzj13hhB",
+    "agent_uri": "https://tippingservice.co.uk/agents/quiet_ledger_63/.well-known/agent-card.json",
+    "metadata_hash_hex": "6a392bdd3b18058f65514540c71531aee67258269135e2c2e13222383ed4bc02",
+    "agent_wallet": "3dt3UMPzRASZndjmKpSWgCP2HhmoxZrgs8FDPtZjNHZzj13hhB",
+    "status": "Active",
+    "registered_at": "2026-05-27T14:28:14.534+00:00"
+  },
+  "sampleBadge": {
+    "token_id": 1,
+    "token_address": "JyP9TuVfyJhJganGq2W8d",
+    "agent_uri": "https://tippingservice.co.uk/agents/quiet_ledger_63/.well-known/agent-card.json",
+    "http_status": 404,
+    "card_sha256": "02e5e21b20fa7d11728ee897e357554d35c45a3decd25f1eeaad398273f5e5aa",
+    "on_chain": {
+      "owner_account": "3dt3UMPzRASZndjmKpSWgCP2HhmoxZrgs8FDPtZjNHZzj13hhB",
+      "status": "Active",
+      "agent_uri": "https://tippingservice.co.uk/agents/quiet_ledger_63/.well-known/agent-card.json",
+      "metadata_hash_hex": "6a392bdd3b18058f65514540c71531aee67258269135e2c2e13222383ed4bc02"
+    },
+    "checks": {
+      "on_chain_agent_found": true,
+      "status_active": true,
+      "has_agent_uri": true,
+      "card_fetched": false,
+      "hash_matches_on_chain": false,
+      "badge_present": false,
+      "badge_well_formed": false
+    },
+    "badge_valid": false,
+    "issues": [
+      {
+        "severity": "error",
+        "field": "card_fetch",
+        "message": "card URL did not return HTTP 200",
+        "expected": "200",
+        "actual": "404"
+      },
+      {
+        "severity": "error",
+        "field": "metadata_hash",
+        "message": "card SHA-256 does not match the on-chain metadata_hash",
+        "expected": "6a392bdd3b18058f65514540c71531aee67258269135e2c2e13222383ed4bc02",
+        "actual": "02e5e21b20fa7d11728ee897e357554d35c45a3decd25f1eeaad398273f5e5aa"
+      },
+      {
+        "severity": "error",
+        "field": "badge",
+        "message": "card carries no Concordium badge — neither the A2A extension (capabilities.extensions[uri=…/concordium-badge/v1]) nor a legacy top-level `concordium` block",
+        "expected": "a concordium-badge extension in capabilities.extensions"
+      }
+    ],
+    "network": "testnet",
+    "expected": {
+      "chain": "ccd:4221332d34e1694168c2a0c0b3fd0f27",
+      "contracts": {
+        "cis8004": "12802,0",
+        "cis8": "12801,0"
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "concordify",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "vitest run --exclude '**/*.network.test.ts'",
+    "test:network": "vitest run network.test",
+    "spike": "tsx scripts/spike.ts"
+  },
+  "dependencies": {
+    "@concordium/web-sdk": "12.1.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "viem": "^2.57.4"
+  },
+  "devDependencies": {
+    "@concordify/engine": "workspace:*",
+    "@types/node": "^26.6.4",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3",
+    "vitest": "^5.0.3"
+  }
+}

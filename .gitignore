@@ -1,0 +1,13 @@
+node_modules/
+dist/
+target/
+.secrets/
+.env
+.env.*
+!.env.example
+*.export
+*.log
+.DS_Store
+.solc-cache/
+coverage/
+.claude/

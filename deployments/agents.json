@@ -1,0 +1,22 @@
+{
+  "verifier-a": {
+    "account": "39EdqFduh27wpJrrBXAmF8PkqXiBCaM1TvbQfUjqGmaGz4xxfU",
+    "tokenId": "1623",
+    "registerTransaction": "0714a5ba8e9ed8e6ec1e0c4048cb12d2120b20419ffcc74d0c8f191f8b09e75e",
+    "tokenAddress": "JyP9VXeaNesfD3yhHeWmr",
+    "setUriTransaction": "3468a94973d06a84b2a3a72fac10c7aa08d75c42abd4ce67cbaa987a5cd13b97",
+    "agentUri": "https://raw.githubusercontent.com/erdemasik001/concordify/agent-cards/agent-cards/verifier-a.json",
+    "metadataHash": "bd5000109c628a58112dc5e04f0695cf13315c3573a507f17901b73545d84b3d",
+    "badgeValid": true
+  },
+  "requester": {
+    "account": "3ioQRXuK1gWQkwZHKvoRAR5J6upFwfY4kwnP5JnWKdMCsguj8r",
+    "tokenId": "1624",
+    "registerTransaction": "282267ca5686f085da69445d382c6a6ec4f8b715d8e40e6a4882e3c9f6df6b96",
+    "tokenAddress": "JyP9VYk4JgNb3BDRjVCrf",
+    "setUriTransaction": "946aa4d8c5fcd0a24e9f5b123e63fa8843daf6d2e1db0d4e069ff7cc90732dcd",
+    "agentUri": "https://raw.githubusercontent.com/erdemasik001/concordify/agent-cards/agent-cards/requester.json",
+    "metadataHash": "ac658adbc79faec13bb3d86729eae39da19730b134c33e2bcd6deae19dd516da",
+    "badgeValid": true
+  }
+}

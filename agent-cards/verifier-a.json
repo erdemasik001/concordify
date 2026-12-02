@@ -1,0 +1,74 @@
+{
+  "name": "Concordify verifier A",
+  "description": "Rebuilds the source claimed for an EVM contract, compares it with the code deployed on chain, and records its verdict in the Concordify attestation registry on Concordium. Paid per check over x402.",
+  "url": "https://raw.githubusercontent.com/erdemasik001/concordify/agent-cards/agent-cards/verifier-a.json",
+  "version": "1.0.0",
+  "defaultInputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/markdown",
+    "application/json"
+  ],
+  "authentication": {
+    "schemes": []
+  },
+  "skills": [
+    {
+      "id": "verify-contract-source",
+      "name": "Verify contract source",
+      "description": "Recompiles a Solidity source bundle and compares it with a contract's deployed bytecode.",
+      "tags": [
+        "solidity",
+        "verification",
+        "x402"
+      ]
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9VXeaNesfD3yhHeWmr",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:39EdqFduh27wpJrrBXAmF8PkqXiBCaM1TvbQfUjqGmaGz4xxfU"
+          },
+          "agentWallet": "ccd:4221332d34e1694168c2a0c0b3fd0f27:39EdqFduh27wpJrrBXAmF8PkqXiBCaM1TvbQfUjqGmaGz4xxfU",
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "services": {
+            "verify": "http://localhost:4101/verify",
+            "payment": "x402 exact, CCD, ccd:4221332d34e1694168c2a0c0b3fd0f27",
+            "attestationRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:13198.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status=Active + card SHA-256 == metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9VXeaNesfD3yhHeWmr",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "provider": {
+    "organization": "Concordify",
+    "url": "https://github.com/erdemasik001/concordify"
+  },
+  "documentationUrl": "https://github.com/erdemasik001/concordify",
+  "registrations": [
+    {
+      "agentId": 1623,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ]
+}

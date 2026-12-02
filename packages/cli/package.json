@@ -1,0 +1,12 @@
+{
+  "name": "@concordify/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "dependencies": {
+    "@concordify/core": "workspace:*",
+    "@concordify/engine": "workspace:*",
+    "viem": "^2.57.4"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "network": "testnet",
+  "moduleReference": "4c54758094ce70efc24d7597ec969857e7a9227c2aa78a1264fd90c21b737344",
+  "instance": {
+    "index": "13198",
+    "subindex": "0"
+  },
+  "admin": "3tsTqm5PPMDgQdE6Dt4p86kTqbhKynaHJpUL1un7WXMfe48FhL",
+  "agentRegistry": {
+    "index": "12802",
+    "subindex": "0"
+  },
+  "deployTransaction": "2e4bf11d4fec52895d0152521be80b1d12edb8405ab54639d4efb380412ea61d",
+  "initTransaction": "1023fb5039a7981982255075c188028579c8cd2fd3ef93289f593392710986db",
+  "deployedAt": "2026-12-02T00:31:16.482Z"
+}

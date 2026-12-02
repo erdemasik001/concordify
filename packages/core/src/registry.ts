@@ -79,7 +79,8 @@ function hashBytes(hash: string, field: string): number[] {
   return [...Buffer.from(hash.slice(2), "hex")]
 }
 
-const toHash = (bytes: number[]): Hash => `0x${Buffer.from(bytes).toString("hex")}`
+/** The schema decoder returns each byte as a bigint. */
+const toHash = (bytes: (number | bigint)[]): Hash => `0x${Buffer.from(bytes.map(Number)).toString("hex")}`
 const toRef = (value: { index: number | bigint; subindex: number | bigint }): InstanceRef => ({
   index: BigInt(value.index),
   subindex: BigInt(value.subindex),

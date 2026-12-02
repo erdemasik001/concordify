@@ -148,3 +148,16 @@ building Concordify. Each entry: date, what we expected, what happened, what we 
   HTTP server, and `@x402/facilitator` does not exist on npm.
 - **Did:** `packages/facilitator` serves `/supported`, `/verify` and `/settle` around it, sponsored
   by the `sponsor` wallet.
+
+### The testnet identity provider without document checks does exist
+
+- **Correction** to an earlier entry: the testnet chain lists six identity providers, and provider 0
+  is "Concordium testnet IP". Our accounts' credentials come from it. The wallet shows providers by
+  display name, which is why we did not recognise it as the one older guides describe.
+
+### CIS-8 binding worked as documented
+
+- **Happened:** `build_cis8_canonical_bytes` → `personal_sign` with the Ethereum key →
+  `build_cis8_register` → `build_set_external_reference` with `kind: "Cis8"` worked on the first
+  try, and the badge stayed valid without changing the card. Recorded here because it is the one
+  multi-step registry flow that needed no workaround.

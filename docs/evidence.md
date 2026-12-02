@@ -60,3 +60,16 @@ The rate limit (30 requests per requester per hour) is tested offline only.
 | x402 payment of 1 CCD | `sponsor` | | about 5.3 |
 
 At testnet rates the attestation costs the verifier about 21 times the 1 CCD price. The price is a setting (`VERIFY_PRICE_MICROCCD`); the fee model is discussed in the path to production.
+
+## Phase 3: verdict, CLI and the remaining agents (2026-12-03, in progress)
+
+| Claim | Status | Evidence |
+|---|---|---|
+| The verdict counts only accountable attesters | Done | `pnpm test`: `packages/core/test/verdict.test.ts`, one test per rule. An attestation does not count if the attester does not own the agent it names (a), the agent is revoked (b), its badge is invalid (c), the owner has no unexpired credential from a trusted identity provider (d), or the agent registry is not trusted (e). An excluded mismatch cannot dispute anything. |
+| Counting is per distinct account | Done | Same file: one account holding two agents counts once. |
+| Verdict rules | Done | Same file: Verified (≥2 accounts match, none mismatch), Disputed (match and mismatch for the same source), WeaklyVerified (one match), Mismatch (only mismatches), Unverified (nothing counts). One Verified source settles the contract; without one, any Disputed source makes the contract Disputed. |
+| A failed lookup never yields a verdict | Done | `packages/core/test/check.test.ts`: if the code, the attestations, an agent, a badge or a credential cannot be read, the answer is Unverified with `answered: false`. The test case shows that skipping the one failing attester would instead have produced Verified. |
+| The CLI reads live data and exits with the documented codes | Done | `pnpm concordify check 11155111 0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e` → WeaklyVerified (only `verifier-a` has attested yet), exit 1. Multicall3 at `0xcA11bde05977b3631167028862bE2a173976CA11` → Unverified, exit 1. With the Concordium node unreachable → "no answer could be given", exit 3. Exit-code mapping tested in `packages/cli/test/report.test.ts`. |
+| The requester's Ethereum key is bound to its agent | Done | `pnpm bind-ethereum requester`: Sepolia address `0x8eE356EE5935Ad4D65d3cEB94782f16Aa1B35aF1` bound to the requester's account through CIS-8 in [`dc13880a…`](https://ccdexplorer.io/testnet/transaction/dc13880aaf62fde623639934a1899ca43ef021f1def30f997bc66041c7ae3438), and named as agent 1624's `Cis8` external reference in [`3ed3bad6…`](https://ccdexplorer.io/testnet/transaction/3ed3bad6fa04c3ed48ecb163998354cd3865913cfa90a7077469f1261c824d10). `agent_by_external_reference` finds agent 1624 from the Ethereum key; the badge stays valid. A second run sends nothing. |
+| All five agents have valid badges | Not yet | `verifier-b`, `verifier-c` and `evil` wait for their wallets. |
+| The three demo scenarios give the expected verdicts | Not yet | Needs the attestations of `verifier-b`, `verifier-c` and `evil`. |

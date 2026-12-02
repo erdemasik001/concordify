@@ -58,3 +58,29 @@ building Concordify. Each entry: date, what we expected, what happened, what we 
 - **Happened:** installing `@concordium/web-sdk` fails with `ERR_PNPM_IGNORED_BUILDS` because its
   dependency `protobufjs` has a postinstall script that pnpm 12 will not run unasked.
 - **Did:** `allowBuilds: { protobufjs: false }` in `pnpm-workspace.yaml`. The script is not needed.
+
+### `concordium-std` 11 dropped the `std` feature and the old Wasm target
+
+- **Expected:** the usual contract template: a `std` feature in `Cargo.toml`, target
+  `wasm32-unknown-unknown`, and a verifiable build image named `concordium/verifiable-sc:<version>`.
+- **Happened:** `concordium-std` 11.0.0 has no `std` feature (Cargo refuses to resolve a manifest that
+  asks for it), contracts are `no_std` and build for `wasm32v1-none`, and `cargo-concordium` 5.0.0
+  defaults to the image `concordium/verifiable-sc-wasm32v1:1`. Embedding the schema is now the
+  default, so `-e` only prints a notice. Guides and older example contracts still show the old setup.
+- **Did:** a plain `concordium-std = "11.0"` dependency, `#![cfg_attr(not(test), no_std)]`, and the
+  default image.
+
+### The verifiable build archives everything that is not gitignored
+
+- **Happened:** `cargo concordium test` writes `concordium-out/module.wasm.v1` into the crate. The
+  next verifiable build packed that file into the source archive, which changed the archive's hash.
+- **Did:** the crate has its own `.gitignore` for `concordium-out/`, and build outputs go to
+  `contracts/artifacts/`, outside the crate. After that, two builds gave identical hashes.
+
+### The transaction builder's types do not survive being passed to a helper
+
+- **Happened:** in `@concordium/web-sdk` 12.1.0, `Transaction.updateContract(...)` returns a builder
+  whose `addMetadata` is generic over `this`. A function that accepts "any unsent transaction" and
+  calls `addMetadata(...).build()` on it does not typecheck, whichever of the exported types it uses.
+- **Did:** our `submit` helper takes a callback that receives the metadata and returns the built
+  transaction, so the builder chain stays at the call site where its type is known.

@@ -19,10 +19,14 @@ export class WalletError extends Error {
 export const secretsDir = (env: Record<string, string | undefined> = process.env) =>
   resolve(env.SECRETS_DIR ?? ".secrets")
 
-/** Names of the wallet exports present in the secrets directory, without `.json`. */
+/** Names of the wallet exports present in the secrets directory, without `.json`. Other keys kept
+ * there, such as `<name>-eth.json`, are not Concordium wallets and are left out. */
 export async function availableWallets(dir = secretsDir()): Promise<string[]> {
   const files = await readdir(dir).catch(() => [] as string[])
-  return files.filter((file) => file.endsWith(".json")).map((file) => file.slice(0, -5)).sort()
+  return files
+    .filter((file) => file.endsWith(".json") && !file.endsWith("-eth.json"))
+    .map((file) => file.slice(0, -5))
+    .sort()
 }
 
 /**

@@ -1,0 +1,19 @@
+[package]
+name = "attestation-registry"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Append-only registry of source-verification attestations made by Concordium agents."
+
+[dependencies]
+concordium-std = "11.0"
+
+[dev-dependencies]
+concordium-smart-contract-testing = "5.0"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "s"
+codegen-units = 1

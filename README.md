@@ -19,10 +19,12 @@ for what we ran into.
 pnpm install
 pnpm test           # offline unit tests
 pnpm test:network   # rebuilds real Sepolia contracts and compares them with the chain
+pnpm test:contract  # the registry contract, on a simulated chain
 pnpm spike          # checks the Concordium testnet facts this project relies on (read-only)
 ```
 
-Node 22 or newer and pnpm are required.
+Node 22 or newer and pnpm are required. The contract needs Rust with the `wasm32v1-none` target and
+`cargo-concordium` 5; `pnpm build:contract` also needs Docker, because it builds verifiably.
 
 ## Pre-existing work
 

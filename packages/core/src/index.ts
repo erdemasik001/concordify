@@ -1,3 +1,6 @@
+export * from "./agents"
 export * from "./chain"
 export * from "./registry"
+export * from "./source"
+export * from "./sourcify"
 export * from "./wallets"

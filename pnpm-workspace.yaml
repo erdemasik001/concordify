@@ -4,3 +4,9 @@ packages:
 allowBuilds:
   esbuild: true
   protobufjs: false
+minimumReleaseAgeExclude:
+  - "@x402/concordium@2.33.0"
+  - "@x402/core@2.33.0"
+  - "@x402/express@2.33.0"
+  - "@x402/extensions@2.33.0"
+  - "@x402/fetch@2.33.0"

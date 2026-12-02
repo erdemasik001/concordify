@@ -39,6 +39,12 @@ importers:
       '@concordify/engine':
         specifier: workspace:*
         version: link:packages/engine
+      '@concordify/facilitator':
+        specifier: workspace:*
+        version: link:packages/facilitator
+      '@concordify/verifier':
+        specifier: workspace:*
+        version: link:packages/verifier
       '@types/express':
         specifier: ^5.0.6
         version: 5.0.6
@@ -66,6 +72,45 @@ importers:
       solc:
         specifier: 0.8.37
         version: 0.8.37(debug@4.4.3)
+      viem:
+        specifier: ^2.57.4
+        version: 2.58.8(typescript@5.9.3)(zod@4.6.7)
+
+  packages/facilitator:
+    dependencies:
+      '@concordify/core':
+        specifier: workspace:*
+        version: link:../core
+      '@x402/concordium':
+        specifier: 2.33.0
+        version: 2.33.0(@protobuf-ts/runtime-rpc@2.11.1)(cbor2@1.12.0)
+      '@x402/core':
+        specifier: 2.33.0
+        version: 2.33.0
+      express:
+        specifier: ^5.3.0
+        version: 5.3.0
+
+  packages/verifier:
+    dependencies:
+      '@concordify/core':
+        specifier: workspace:*
+        version: link:../core
+      '@concordify/engine':
+        specifier: workspace:*
+        version: link:../engine
+      '@x402/concordium':
+        specifier: 2.33.0
+        version: 2.33.0(@protobuf-ts/runtime-rpc@2.11.1)(cbor2@1.12.0)
+      '@x402/core':
+        specifier: 2.33.0
+        version: 2.33.0
+      '@x402/express':
+        specifier: 2.33.0
+        version: 2.33.0(express@5.3.0)(typescript@5.9.3)
+      express:
+        specifier: ^5.3.0
+        version: 5.3.0
       viem:
         specifier: ^2.57.4
         version: 2.58.8(typescript@5.9.3)(zod@4.6.7)

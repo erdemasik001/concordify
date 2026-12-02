@@ -16,7 +16,10 @@
     "attest:smoke": "tsx scripts/attest-smoke.ts",
     "test:contract": "cd contracts/attestation-registry && cargo concordium test",
     "build:contract": "cd contracts/attestation-registry && cargo concordium build --verifiable -o ../artifacts/attestation_registry.wasm.v1 -b ../artifacts/attestation_registry.schema.b64",
-    "register-agent": "tsx scripts/register-agent.ts"
+    "register-agent": "tsx scripts/register-agent.ts",
+    "facilitator": "tsx packages/facilitator/src/main.ts",
+    "verifier": "tsx packages/verifier/src/main.ts",
+    "request": "tsx scripts/request-verification.ts"
   },
   "dependencies": {
     "@concordium/web-sdk": "12.1.0",
@@ -31,6 +34,8 @@
   "devDependencies": {
     "@concordify/core": "workspace:*",
     "@concordify/engine": "workspace:*",
+    "@concordify/facilitator": "workspace:*",
+    "@concordify/verifier": "workspace:*",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.4",
     "tsx": "^4.23.15",

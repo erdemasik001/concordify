@@ -15,9 +15,9 @@ Every claim this project makes, tied to a command anyone can run or a transactio
 | Badge checks work over MCP and REST | Done | `check_badge` (MCP) and `GET /v1/check-badge/{id}?network=testnet` return the same checks for token 1 on testnet. That agent's badge is invalid (its card URL is a 404), which is a useful negative sample. |
 | The engine reproduces real Sepolia contracts | Done | `pnpm test:network`: 17 tests pass, including a full match of the ENS registry at `0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e` (solc 0.8.17, three files), code hash `0x8ea75f170914f04bc7c03e47eac3d7f5763f40fd5337cad69011bc7245fcf4a0`. |
 | The demo's tampered line exists in the real source | Done | `contracts/registry/ENSRegistry.sol` line 21: `require(owner == msg.sender \|\| operators[owner][msg.sender]);` |
-| Wallets load and show balance and identity provider | Partly | `pnpm wallets` loads `owner` ([`3tsTqm5…FhL`](https://ccdexplorer.io/testnet/account/3tsTqm5PPMDgQdE6Dt4p86kTqbhKynaHJpUL1un7WXMfe48FhL)): testnet export, 20,000 CCD, credential from identity provider 0. The other six wallets do not exist yet. |
-| One agent is registered with a valid badge | Not done | Needs a funded account. |
-| One sponsored x402 payment is finalized | Not done | Needs three funded accounts (payer, payee, sponsor). |
+| Wallets load and show balance and identity provider | Partly | `pnpm wallets` loads `owner`, `verifier-a`, `requester` and `sponsor`: testnet exports, each funded with 20,000 test CCD, each with a credential from identity provider 0 (one testnet identity, fictional data). `verifier-b`, `verifier-c` and `evil` do not exist yet. |
+| One agent is registered with a valid badge | Done | See Phase 2: `verifier-a` and `requester`. |
+| One sponsored x402 payment is finalized | Done | See Phase 2: [`5bae9e2d…`](https://ccdexplorer.io/testnet/transaction/5bae9e2dbc10aebd59e9758ea069d1f746c01c33b8f9d78f27ab907348f2b90c). |
 
 ## Phase 1: attestation registry contract (2026-12-02)
 
@@ -34,3 +34,29 @@ Every claim this project makes, tied to a command anyone can run or a transactio
 | Append-only holds on chain | Done | The same account attested to the same claim twice: the first became attestation 4 in [`a4092b99…2bc5`](https://ccdexplorer.io/testnet/transaction/a4092b99295465da08bcc3b83a7f10af6d3b9da955723e9071260005b5552bc5); the second, with a changed verdict, was rejected with reject reason `-8` (`AlreadyAttested`) in [`557ad037…36ba`](https://ccdexplorer.io/testnet/transaction/557ad0375f2b9ca7cead46d10b13f99a913ab1bfb3719b6701d0d132f55936ba). |
 
 Attestations 0 and 1 are from the first smoke run, during which the read-back failed on a decoding bug in `packages/core` (fixed in the same commit as this evidence). Attestation 3 is a second clean run.
+
+## Phase 2: verifier service and facilitator (2026-12-02)
+
+| Claim | Status | Evidence |
+|---|---|---|
+| `verifier-a` is an agent with a valid badge | Done | `pnpm register-agent verifier-a`: token 1623 (`JyP9VXeaNesfD3yhHeWmr`), registered in [`0714a5ba…`](https://ccdexplorer.io/testnet/transaction/0714a5ba8e9ed8e6ec1e0c4048cb12d2120b20419ffcc74d0c8f191f8b09e75e), card pinned in [`3468a949…`](https://ccdexplorer.io/testnet/transaction/3468a94973d06a84b2a3a72fac10c7aa08d75c42abd4ce67cbaa987a5cd13b97). `check_badge` answers `badge_valid: true` with all 15 checks true. |
+| `requester` is an agent with a valid badge | Done | `pnpm register-agent requester`: token 1624 (`JyP9VYk4JgNb3BDRjVCrf`), registered in [`282267ca…`](https://ccdexplorer.io/testnet/transaction/282267ca5686f085da69445d382c6a6ec4f8b715d8e40e6a4882e3c9f6df6b96), card pinned in [`946aa4d8…`](https://ccdexplorer.io/testnet/transaction/946aa4d8c5fcd0a24e9f5b123e63fa8843daf6d2e1db0d4e069ff7cc90732dcd). `GET /v1/check-badge/<account>?network=testnet` answers `summary.valid: 1`. |
+| Registration can be rerun safely | Done | A second `pnpm register-agent verifier-a` registers nothing and sends no transaction: it finds the token and the pinned card, and rechecks the badge. |
+| A request without payment gets 402 | Done | `pnpm request --no-pay`: HTTP 402 asking for `1000000` microCCD (1 CCD) to `verifier-a`, with the facilitator's `sponsor` account as `feePayer`. |
+| A payer without a badge gets 403 and is not charged | Done | `pnpm request --wallet owner` (`owner` has no agent): the facilitator verified the payment, the verifier answered 403 `requester_not_verified`, and the facilitator log shows no settlement. `owner`'s balance was unchanged. |
+| A paying requester with a badge gets an attestation | Done | `pnpm request`: HTTP 200 after 12.9 s for the ENS registry on Sepolia with its Sourcify source, verdict `FullMatch`. Attestation 5 in [`18be15a6…`](https://ccdexplorer.io/testnet/transaction/18be15a6821b8f871748077d0eeb110dd4c4e1786bced0ef8ecead4f127571ab), signed by `verifier-a` under agent token 1623; the payment was settled afterwards in [`5bae9e2d…`](https://ccdexplorer.io/testnet/transaction/5bae9e2dbc10aebd59e9758ea069d1f746c01c33b8f9d78f27ab907348f2b90c). |
+| The payment is sponsored | Done | `requester`'s balance fell by exactly 1 CCD; the fee was paid by `sponsor`. |
+| A repeated request is free | Done | The same request again: HTTP 200 in 0.2 s, `cached: true`, attestation 5, no payment asked and none taken. |
+| Refused and failed requests are never charged | Done | `pnpm test`: `packages/verifier/test/app.test.ts` covers no badge (403), badge service down (503), engine error (503, nothing attested), attestation rejected (409), chain unreadable (503 before any payment), malformed request (400 before any payment), and the rate limit (429). In each case the fake facilitator records no settlement. The Express middleware cancels settlement for any answer of 400 or above. |
+| Badge checks fail closed | Done | `packages/core/test/agents.test.ts`: an HTTP error, a network error, or an answer about another network or account is an error, never a valid badge. |
+
+The rate limit (30 requests per requester per hour) is tested offline only.
+
+### Cost of one paid verification
+
+| Transaction | Paid by | Energy | Cost (testnet CCD) |
+|---|---|---|---|
+| `attest` | `verifier-a` | 2,573 | 21.44 |
+| x402 payment of 1 CCD | `sponsor` | | about 5.3 |
+
+At testnet rates the attestation costs the verifier about 21 times the 1 CCD price. The price is a setting (`VERIFY_PRICE_MICROCCD`); the fee model is discussed in the path to production.

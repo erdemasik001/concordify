@@ -100,3 +100,51 @@ building Concordify. Each entry: date, what we expected, what happened, what we 
   `Buffer.from(array)` throws "Cannot convert a BigInt value to a number". Our first on-chain
   read-back failed this way, after the write had succeeded.
 - **Did:** convert each element with `Number` before building the buffer.
+
+### The registry's `build_*` tools return more than the docs say
+
+- **Expected:** `{hex, schema_json}`.
+- **Happened:** `build_register` and `build_set_agent_uri` return `contract_address`,
+  `receive_name`, `parameter_hex`, `parameter_json` and `suggested_energy`. That is everything
+  needed to send the update, which made the integration easier than expected.
+- **Did:** `sendBuiltUpdate` in `packages/core` sends exactly what the tool returns, after checking
+  that it names testnet.
+
+### An Agent Card contains its own URL
+
+- **Expected:** host each card at a URL pinned to the commit that adds it.
+- **Happened:** `build_agent_card` writes `agent_uri` into the card's `url` field, so the card's bytes
+  depend on its URL. A URL that names the commit containing the card cannot exist.
+- **Did:** cards are served from the `agent-cards` branch at a fixed path. The SHA-256 pinned on chain
+  by `setAgentURI` keeps the bytes fixed: any change to a card makes its badge invalid until it is
+  pinned again.
+
+### The badge service writes the testnet CAIP-2 id in two ways
+
+- **Happened:** in `check-badge` answers, `expected.tokenAddress_format` uses
+  `ccd:4221332d34e1694168c2a0c0b3fd0f27` (32 hex characters, as CAIP-2 specifies), while
+  `expected.owner_account_format` and `expected.contracts` use the full 64-character genesis hash.
+  Cards built by `build_agent_card` use the 32-character form throughout, and they validate.
+- **Did:** nothing; we use the card builder's output as it is.
+
+### x402 does not know CCD as a default asset
+
+- **Happened:** `@x402/concordium`'s default asset table lists only USDR. A client built with
+  `x402Client.fromConfig` refuses to pay in CCD ("All payment requirements were rejected by
+  spendControls") unless CCD is allowed explicitly.
+- **Did:** the requester allows CCD with a cap of 2 CCD per payment, and pays only the account the
+  verifier names on its status page.
+
+### The x402 Concordium payload has no top-level `sender`
+
+- **Expected:** the package README shows the payload as `{ signedTransaction, sender }`.
+- **Happened:** the 2.33.0 client sends only `{ signedTransaction }`.
+- **Did:** the verifier reads the payer from `signedTransaction.header.sender`, the account whose
+  signature the facilitator verifies against the chain.
+
+### There is no hosted testnet facilitator in the package
+
+- **Happened:** `@x402/concordium` provides the facilitator's verification and settlement logic but no
+  HTTP server, and `@x402/facilitator` does not exist on npm.
+- **Did:** `packages/facilitator` serves `/supported`, `/verify` and `/settle` around it, sponsored
+  by the `sponsor` wallet.

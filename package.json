@@ -10,7 +10,12 @@
     "typecheck": "tsc --noEmit -p .",
     "test": "vitest run --exclude '**/*.network.test.ts'",
     "test:network": "vitest run network.test",
-    "spike": "tsx scripts/spike.ts"
+    "spike": "tsx scripts/spike.ts",
+    "wallets": "tsx scripts/wallets.ts",
+    "deploy:registry": "tsx scripts/deploy.ts",
+    "attest:smoke": "tsx scripts/attest-smoke.ts",
+    "test:contract": "cd contracts/attestation-registry && cargo concordium test",
+    "build:contract": "cd contracts/attestation-registry && cargo concordium build --verifiable -o ../artifacts/attestation_registry.wasm.v1 -b ../artifacts/attestation_registry.schema.b64"
   },
   "dependencies": {
     "@concordium/web-sdk": "12.1.0",
@@ -18,6 +23,7 @@
     "viem": "^2.57.4"
   },
   "devDependencies": {
+    "@concordify/core": "workspace:*",
     "@concordify/engine": "workspace:*",
     "@types/node": "^26.6.4",
     "tsx": "^4.23.15",

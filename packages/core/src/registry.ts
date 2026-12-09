@@ -180,6 +180,17 @@ async function allPages(
   }
 }
 
+/** One attestation by its id, or `undefined` if the log is not that long. */
+export async function readAttestation(
+  grpc: ConcordiumGRPCNodeClient,
+  registry: Registry,
+  id: bigint,
+): Promise<Attestation | undefined> {
+  const raw = await view(grpc, registry, "getAttestation", Number(id))
+  const some = (raw as { Some?: unknown[] }).Some
+  return some?.[0] === undefined ? undefined : toAttestation(some[0])
+}
+
 /** Every attestation about one deployed code at one address, oldest first. */
 export function attestationsFor(
   grpc: ConcordiumGRPCNodeClient,

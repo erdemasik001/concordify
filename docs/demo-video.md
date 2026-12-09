@@ -1,12 +1,14 @@
 # Demo video script (about 2:30)
 
-Before recording: start the facilitator and two verifiers in three terminal tabs, and open
-CCDExplorer on the registry instance.
+Before recording: start the facilitator, two verifiers and the explorer in four terminal tabs, and
+open CCDExplorer on the registry instance. Any `concordify check` step below can be shown in the
+explorer instead (http://localhost:4300, the "Try the demo" cards), which reads better on video.
 
 ```bash
 pnpm facilitator
 pnpm verifier --name verifier-a --port 4101
 pnpm verifier --name verifier-b --port 4102
+pnpm web
 ```
 
 | Time | Show | Say |

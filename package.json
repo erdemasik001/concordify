@@ -23,7 +23,8 @@
     "concordify": "tsx packages/cli/src/main.ts",
     "bind-ethereum": "tsx scripts/bind-ethereum.ts",
     "requester": "tsx packages/requester/src/main.ts",
-    "e2e": "tsx scripts/e2e.ts"
+    "e2e": "tsx scripts/e2e.ts",
+    "web": "tsx apps/web/server.ts"
   },
   "dependencies": {
     "@concordium/web-sdk": "12.1.0",
@@ -42,6 +43,7 @@
     "@concordify/facilitator": "workspace:*",
     "@concordify/requester": "workspace:*",
     "@concordify/verifier": "workspace:*",
+    "@concordify/web": "workspace:*",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.4",
     "tsx": "^4.23.15",

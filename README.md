@@ -106,6 +106,16 @@ pnpm concordify check 11155111 0xcA11bde05977b3631167028862bE2a173976CA11       
 
 Exit codes: 0 Verified, 1 not verified, 2 Disputed, 3 no answer could be given.
 
+The same checks in a browser, also without a wallet:
+
+```bash
+pnpm web            # the Concordify explorer on http://localhost:4300
+```
+
+The explorer shows each contract's verdict, every attestation behind it with the reasons any
+attestation does not count, the latest attestations in the registry, and the accountable agents
+with their live badge status. Its API is read-only and calls the same `checkContract` as the CLI.
+
 Run the whole paid flow. This needs funded testnet wallets in `.secrets/`; see `.env.example`.
 
 ```bash
@@ -151,7 +161,7 @@ expected, it is written down in [`docs/friction.md`](docs/friction.md). The desi
   what gets checked.
 - **The price does not cover the cost.** An attestation costs the verifier about 21 testnet CCD; the
   price is 1 CCD. See the fee model in the path to production.
-- **No hosted services.** The verifiers and the facilitator run locally for the demo.
+- **No hosted services.** The verifiers, the facilitator and the explorer run locally for the demo.
 
 ## Pre-existing work
 
@@ -165,8 +175,14 @@ with these changes:
 - `src/brotli.ts` was removed; it served Arkify's storage format.
 - Imports, the package name and the solc cache environment variable were renamed.
 
-Everything else in this repository was written during the hackathon, from 2 December 2026 on. From
-Arkify and Sorofy, only ideas were taken: the verdict logic was rewritten, not copied.
+The explorer's design in `apps/web/static` was also there before the hackathon. `app.css`, the
+fonts, the logo, the page shell and the small helpers in `app.js` (escaping, icons, routing, mobile
+menu) come from the explorer of [Sorofy](https://github.com/erdemasik001/Sorofy), by the same author,
+at commit [`d0dd356`](https://github.com/erdemasik001/Sorofy/commit/d0dd356652de1af2540c79d2301ad4902cadbe6a)
+(`crates/api/static`). The views, their content and the API server behind them are new.
+
+Everything else in this repository was written during the hackathon, from 2 December 2026 on. The
+verdict logic takes only its ideas from Arkify; it was rewritten, not copied.
 
 ## AI assistance
 

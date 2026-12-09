@@ -39,7 +39,7 @@ attributable record. Every lookup fails closed. The requester's gate proceeds on
 ## Links
 
 - Repository: https://github.com/erdemasik001/concordify
-- Demo video: (add the link)
+- Demo video: https://youtu.be/VMP4bOjIdqg
 - Path to production: https://github.com/erdemasik001/concordify/blob/main/docs/path-to-production.md
 - Evidence, every claim tied to a command or a transaction:
   https://github.com/erdemasik001/concordify/blob/main/docs/evidence.md

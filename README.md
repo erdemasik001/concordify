@@ -17,6 +17,8 @@ record tied to an accountable identity.
 Built for the Encode Club × Concordium Trusted Agents Hackathon. Runs on Concordium **testnet**,
 and checks contracts on Ethereum **Sepolia**.
 
+**Demo video (2:51): https://youtu.be/VMP4bOjIdqg**
+
 ## Why trust the verifiers?
 
 The idea of independent verifiers who rebuild source code comes from two earlier projects by the

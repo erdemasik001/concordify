@@ -61,7 +61,7 @@ The rate limit (30 requests per requester per hour) is tested offline only.
 
 At testnet rates the attestation costs the verifier about 21 times the 1 CCD price. The price is a setting (`VERIFY_PRICE_MICROCCD`); the fee model is discussed in the path to production.
 
-## Phase 3: verdict, CLI and the remaining agents (2026-12-03, in progress)
+## Phase 3: verdict, CLI and the remaining agents (2026-12-03 to 2026-12-09)
 
 | Claim | Status | Evidence |
 |---|---|---|
@@ -71,5 +71,15 @@ At testnet rates the attestation costs the verifier about 21 times the 1 CCD pri
 | A failed lookup never yields a verdict | Done | `packages/core/test/check.test.ts`: if the code, the attestations, an agent, a badge or a credential cannot be read, the answer is Unverified with `answered: false`. The test case shows that skipping the one failing attester would instead have produced Verified. |
 | The CLI reads live data and exits with the documented codes | Done | `pnpm concordify check 11155111 0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e` → WeaklyVerified (only `verifier-a` has attested yet), exit 1. Multicall3 at `0xcA11bde05977b3631167028862bE2a173976CA11` → Unverified, exit 1. With the Concordium node unreachable → "no answer could be given", exit 3. Exit-code mapping tested in `packages/cli/test/report.test.ts`. |
 | The requester's Ethereum key is bound to its agent | Done | `pnpm bind-ethereum requester`: Sepolia address `0x8eE356EE5935Ad4D65d3cEB94782f16Aa1B35aF1` bound to the requester's account through CIS-8 in [`dc13880a…`](https://ccdexplorer.io/testnet/transaction/dc13880aaf62fde623639934a1899ca43ef021f1def30f997bc66041c7ae3438), and named as agent 1624's `Cis8` external reference in [`3ed3bad6…`](https://ccdexplorer.io/testnet/transaction/3ed3bad6fa04c3ed48ecb163998354cd3865913cfa90a7077469f1261c824d10). `agent_by_external_reference` finds agent 1624 from the Ethereum key; the badge stays valid. A second run sends nothing. |
-| All five agents have valid badges | Not yet | `verifier-b`, `verifier-c` and `evil` wait for their wallets. |
-| The three demo scenarios give the expected verdicts | Not yet | Needs the attestations of `verifier-b`, `verifier-c` and `evil`. |
+| `verifier-b` is an agent with a valid badge | Done | `pnpm register-agent verifier-b`: token 2155 (`JyP9VuYhmYcQC8KMrXLst`). The first badge check failed because the badge service's own node answered HTTP 429; a rerun of the same script found everything in place and the badge valid. |
+| Five badged agents | Partly | Three agents (`verifier-a`, `verifier-b`, `requester`) have valid badges. Following the plan's cut list for the time left, `verifier-c` and `evil` were not created: Verified needs two accounts, and Disputed is shown by unit tests (`verdict.test.ts`, `check.test.ts`). |
+| ENS registry, true source: Verified | Done | `verifier-b` was paid in [`2f2c5982…`](https://ccdexplorer.io/testnet/transaction/2f2c59822deeda3d85535f429da388de82c1b12e20eb3599f91cf6bd7a2ee59f) and attested FullMatch in [`0183b66b…`](https://ccdexplorer.io/testnet/transaction/0183b66bc9b835d0cd0a8f983e3bdb7d19d7bed459ec44ff8963d6a2cf7d5b70) (attestation 6). With `verifier-a`'s attestation 5, `pnpm concordify check 11155111 0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e` answers VERIFIED, matched by 2 accounts, exit 0. |
+| ENS registry, tampered source: Mismatch | Done | The source with `owner == msg.sender` changed to `owner == tx.origin`. `verifier-a` attested Mismatch in [`9841c52c…`](https://ccdexplorer.io/testnet/transaction/9841c52c0ff0e1e605d4a1b35aeecb466d55d498c6a44e855e3ad4ee70547744) (paid [`dc9615d9…`](https://ccdexplorer.io/testnet/transaction/dc9615d9f31b25e8351fde820b268ef1363a6de26668afa0b568e2872c6a4040)), and `verifier-b` in [`960af44a…`](https://ccdexplorer.io/testnet/transaction/960af44aaa3c52b0c6a27c4c6a3096bb9a857b636ef915ef13020e4e7bfab21a) (paid [`ce7f0650…`](https://ccdexplorer.io/testnet/transaction/ce7f0650e990d9ad5d5bfc142f34b873fa23248bac359d453ddbd4ed6e87d688)). Both report "Runtime bytecode differs at byte 965". `--source tampered` answers MISMATCH, exit 1. |
+| A contract nobody checked: Unverified | Done | Multicall3 `0xcA11bde05977b3631167028862bE2a173976CA11`: UNVERIFIED, exit 1. |
+
+## Phase 4: requester gate and end-to-end (2026-12-09)
+
+| Claim | Status | Evidence |
+|---|---|---|
+| The requester touches a contract only when Verified | Done | `pnpm requester` (ENS, true source): "GATE: ALLOWED", then reads the ENS root owner on Sepolia, exit 0. `pnpm requester --source tampered`: "GATE: REFUSED. Mismatch", exit 1. `pnpm requester --address 0xcA11bde05977b3631167028862bE2a173976CA11`: "GATE: REFUSED. Unverified", exit 1. |
+| One command checks every scenario | Partly | `pnpm e2e`: all three scenarios pass against the chain. It is read-only: attestations are final, so the paid steps that created them cannot be replayed from scratch on the same registry. They are recorded above with their transactions. |

@@ -161,3 +161,11 @@ building Concordify. Each entry: date, what we expected, what happened, what we 
   `build_cis8_register` → `build_set_external_reference` with `kind: "Cis8"` worked on the first
   try, and the badge stayed valid without changing the card. Recorded here because it is the one
   multi-step registry flow that needed no workaround.
+
+### The badge service can be rate limited by its own node
+
+- **Happened (2026-12-09):** a `check_badge` call failed with "chain RPC failed … 429 Too Many
+  Requests", which came from the service's own connection to the chain. Twenty seconds later the same
+  check passed.
+- **Did:** nothing in the code. Readers already fail closed, so such an error makes the answer
+  Unverified rather than wrong. A production reader would retry with backoff.

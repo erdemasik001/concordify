@@ -47,6 +47,18 @@ const agents = async () =>
     { account: string; tokenId: string; tokenAddress?: string; agentUri?: string }
   >
 
+/** Testnet nodes time out now and then; a read is retried twice before the page shows an error. */
+async function retry<T>(read: () => Promise<T>, attempts = 3): Promise<T> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await read()
+    } catch (error) {
+      if (attempt >= attempts) throw error
+      await new Promise((resolve) => setTimeout(resolve, 500 * attempt))
+    }
+  }
+}
+
 const json = (value: unknown) => JSON.parse(JSON.stringify(value, (_, v) => (typeof v === "bigint" ? v.toString() : v)))
 
 const app = express()
@@ -106,12 +118,12 @@ app.get("/api/agents", async (_request, response) => {
 app.get("/api/recent", async (request, response) => {
   const limit = Math.min(Number(request.query.limit ?? 12) || 12, 24)
   try {
-    const { attestationCount } = await readConfig(grpc, registry)
+    const { attestationCount } = await retry(() => readConfig(grpc, registry))
     const ids: bigint[] = []
     for (let id = attestationCount - 1n; id >= 0n && ids.length < limit; id--) ids.push(id)
     // The registry also holds the deployment's smoke tests, made against a made-up target chain.
     // They are real attestations, but not about any contract, so the explorer leaves them out.
-    const rows = (await Promise.all(ids.map((id) => readAttestation(grpc, registry, id)))).filter(
+    const rows = (await Promise.all(ids.map((id) => retry(() => readAttestation(grpc, registry, id))))).filter(
       (row) => row !== undefined && row.targetChain.startsWith("eip155:"),
     )
     const names = Object.fromEntries(Object.entries(await agents()).map(([name, a]) => [a.account, name]))

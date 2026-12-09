@@ -18,5 +18,15 @@
     "agentUri": "https://raw.githubusercontent.com/erdemasik001/concordify/agent-cards/agent-cards/requester.json",
     "metadataHash": "ac658adbc79faec13bb3d86729eae39da19730b134c33e2bcd6deae19dd516da",
     "badgeValid": true
+  },
+  "verifier-b": {
+    "account": "3nkdtQpMwGASfxXPwdHmwVMDmcmP35xLTgtqXQ3gyqKytYZtMv",
+    "tokenId": "2155",
+    "registerTransaction": "e0c85381d443088c433dca6c695737fca48b1132b9f631813e170d3dd9f4a50e",
+    "tokenAddress": "JyP9VuYhmYcQC8KMrXLst",
+    "setUriTransaction": "6b0fae623a1efdad2906772fd0a5e61dcb65c2e57ec00a5231356b791a6fb64d",
+    "agentUri": "https://raw.githubusercontent.com/erdemasik001/concordify/agent-cards/agent-cards/verifier-b.json",
+    "metadataHash": "662ae7057e6f867b6d8c8cdd5e022f2e4185751ed4d1f7aa2166ed30217df41b",
+    "badgeValid": true
   }
 }

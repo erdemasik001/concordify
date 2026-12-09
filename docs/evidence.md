@@ -83,3 +83,10 @@ At testnet rates the attestation costs the verifier about 21 times the 1 CCD pri
 |---|---|---|
 | The requester touches a contract only when Verified | Done | `pnpm requester` (ENS, true source): "GATE: ALLOWED", then reads the ENS root owner on Sepolia, exit 0. `pnpm requester --source tampered`: "GATE: REFUSED. Mismatch", exit 1. `pnpm requester --address 0xcA11bde05977b3631167028862bE2a173976CA11`: "GATE: REFUSED. Unverified", exit 1. |
 | One command checks every scenario | Partly | `pnpm e2e`: all three scenarios pass against the chain. It is read-only: attestations are final, so the paid steps that created them cannot be replayed from scratch on the same registry. They are recorded above with their transactions. |
+
+## Demo video (2026-12-09)
+
+| Claim | Status | Evidence |
+|---|---|---|
+| The video shows a live paid verification | Done | Recorded for the video: `pnpm request --verifier http://localhost:4101 --address 0xfFf9976782d46CC05630D1f6eBAb18b2324d6B14` (WETH9 on Sepolia). The answer was HTTP 200 FullMatch; attestation 9 in [`19dc90dd…`](https://ccdexplorer.io/testnet/transaction/19dc90ddb57a229845657ddaa65470fb346812b16af56966d67fccfa794ebcc1), paid in [`cdea6191…`](https://ccdexplorer.io/testnet/transaction/cdea619193e5bd4e12f59f2a02a28b9c07adeb0f1d6d308cfc5c83a59a5a2f28). WETH9 is therefore WeaklyVerified (one verifier). |
+| The video shows the 402 | Done | `pnpm request --no-pay --verifier http://localhost:4101 --address 0xcA11bde05977b3631167028862bE2a173976CA11`: HTTP 402, 1 CCD to `verifier-a`, `feePayer` = `sponsor`. Nothing was paid, so Multicall3 stays Unverified. |

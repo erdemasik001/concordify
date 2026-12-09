@@ -11,3 +11,4 @@ target/
 .solc-cache/
 coverage/
 .claude/
+CONCORDIFY_PLAN.md

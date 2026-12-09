@@ -19,7 +19,11 @@
     "register-agent": "tsx scripts/register-agent.ts",
     "facilitator": "tsx packages/facilitator/src/main.ts",
     "verifier": "tsx packages/verifier/src/main.ts",
-    "request": "tsx scripts/request-verification.ts"
+    "request": "tsx scripts/request-verification.ts",
+    "concordify": "tsx packages/cli/src/main.ts",
+    "bind-ethereum": "tsx scripts/bind-ethereum.ts",
+    "requester": "tsx packages/requester/src/main.ts",
+    "e2e": "tsx scripts/e2e.ts"
   },
   "dependencies": {
     "@concordium/web-sdk": "12.1.0",
@@ -32,9 +36,11 @@
     "viem": "^2.57.4"
   },
   "devDependencies": {
+    "@concordify/cli": "workspace:*",
     "@concordify/core": "workspace:*",
     "@concordify/engine": "workspace:*",
     "@concordify/facilitator": "workspace:*",
+    "@concordify/requester": "workspace:*",
     "@concordify/verifier": "workspace:*",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.4",
